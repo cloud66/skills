@@ -1,8 +1,9 @@
 # Cloud 66 agent skill
 
 A single skill that teaches AI coding agents how to work with Cloud 66 — deploying applications,
-creating CSv3 applications and clusters, inspecting servers, databases and operations, and answering
-questions about how Cloud 66 works.
+creating CSv3 applications and clusters, importing applications that already run on your own
+Kubernetes cluster, inspecting servers, databases and operations, and answering questions about how
+Cloud 66 works.
 
 [![skills.sh](https://skills.sh/b/cloud66/skills)](https://skills.sh/cloud66/skills)
 
@@ -37,8 +38,9 @@ Deploy my Cloud 66 application
 ```
 
 The agent picks the skill up from your prompt — there is no command to run and nothing to enable.
-Other things that will trigger it: *"create a Cloud 66 app from this repo"*, *"which of my Cloud 66
-servers are unhealthy?"*, *"why did my last deployment fail?"*
+Other things that will trigger it: *"create a Cloud 66 app from this repo"*, *"bring the app running
+on my Kubernetes cluster under Cloud 66"*, *"which of my Cloud 66 servers are unhealthy?"*, *"why
+did my last deployment fail?"*
 
 ### 3. Let it connect Cloud 66 for you
 
@@ -88,14 +90,17 @@ Two things make this work for agents:
 
 ```
 skills/cloud66/
-├── SKILL.md                              # golden rules, MCP check, doc lookup, routing
-└── references/
-    ├── mcp-setup.md                      # connecting, authorizing, troubleshooting
-    ├── deploying.md                      # deploy an application and follow it
-    ├── creating-applications.md          # create a CSv3 cluster and application
-    └── rest-api.md                       # the REST API and Toolbelt, when MCP isn't an option
+├── SKILL.md                                    # golden rules, MCP check, doc lookup, routing
+├── references/
+│   ├── mcp-setup.md                            # connecting, authorizing, troubleshooting
+│   ├── deploying.md                            # deploy an application and follow it
+│   ├── creating-applications.md                # create a CSv3 cluster and application
+│   ├── importing-kubernetes-applications.md    # bring a running Kubernetes application under Cloud 66
+│   └── rest-api.md                             # the REST API and Toolbelt, when MCP isn't an option
+└── scripts/
+    └── export-k8s-manifests.sh                 # the user runs this to export manifests from their cluster
 ```
 
 `SKILL.md` is what the agent always loads; the `references/` files are read on demand for the task
-at hand. If you extend this, follow the same rule: describe the steps, and point at the docs for the
+at hand, and `scripts/` holds what a workflow asks the user to run. If you extend this, follow the same rule: describe the steps, and point at the docs for the
 facts.

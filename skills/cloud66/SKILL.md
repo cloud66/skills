@@ -1,6 +1,6 @@
 ---
 name: cloud66
-description: Work with Cloud 66 — deploy applications, create CSv3 applications and clusters, inspect servers, databases, services and operations, and answer questions about how Cloud 66 works. Connects the Cloud 66 MCP server at https://app.cloud66.com/mcp and looks every fact up in the live documentation at help.cloud66.com and developers.cloud66.com. Use whenever the user mentions Cloud 66, c66, a Cloud 66 application, stack, cluster or CSv3, or asks to deploy or scale something on their own servers.
+description: Work with Cloud 66 — deploy applications, create CSv3 applications and clusters, import applications that already run on the user's own Kubernetes cluster, inspect servers, databases, services and operations, and answer questions about how Cloud 66 works. Connects the Cloud 66 MCP server at https://app.cloud66.com/mcp and looks every fact up in the live documentation at help.cloud66.com and developers.cloud66.com. Use whenever the user mentions Cloud 66, c66, a Cloud 66 application, stack, cluster or CSv3, or asks to deploy or scale something on their own servers.
 ---
 
 # Cloud 66
@@ -70,6 +70,8 @@ ready to use — no `/mcp` menu required.
 | Deploy an existing application, and follow it to completion | [`references/deploying.md`](references/deploying.md) |
 | Create a new CSv3 application — from an image, via a wizard, or from the code in this directory | [`references/creating-applications.md`](references/creating-applications.md) |
 | Create or choose a cluster to deploy onto | [`references/creating-applications.md`](references/creating-applications.md) (cluster section) |
+| Bring an application that **already runs** on their own Kubernetes cluster under Cloud 66 management (manifests in git or only in the cluster). Not for manifests that run nowhere yet | [`references/importing-kubernetes-applications.md`](references/importing-kubernetes-applications.md) |
+| Deploy manifests that run nowhere yet (a new application) to their own Kubernetes cluster | Nothing: tell the user this is not supported through the agent yet. If they apply the manifests themselves first, you can then import the running application |
 | Connect, authorize, re-authorize or troubleshoot the MCP server | [`references/mcp-setup.md`](references/mcp-setup.md) |
 | Call the REST API directly — scripting, CI, or a client with no MCP support (not a substitute for Step 1) | [`references/rest-api.md`](references/rest-api.md) |
 | Anything else — inspect servers, databases, services, backups, settings, or understand a product concept | Look it up (below), then use the matching MCP tool |
